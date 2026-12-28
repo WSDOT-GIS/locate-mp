@@ -42,6 +42,7 @@ const linkListCreator: PopupTemplateContentCreatorFunction = (event) => {
 
 	// Project geometry to WGS 1984 if necessary
 	if (!geometry.spatialReference.equals(SpatialReference.WGS84)) {
+		// Raise an error if the geometry is neither WGS84 nor WebMercator.
 		if (!geometry.spatialReference.equals(SpatialReference.WebMercator)) {
 			throw new Error("Only WGS84 and Web Mercator are supported");
 		}
@@ -54,7 +55,11 @@ const linkListCreator: PopupTemplateContentCreatorFunction = (event) => {
 		lon = geometry.x;
 		lat = geometry.y;
 	} else if (geometry.type === "polyline") {
-		[lon, lat] = geometry.paths.slice(-1)[0].slice(-1)[0].slice(0, 1);
+		// For polylines, use the last coordinate of the last path.
+		const lastPath = geometry.paths.slice(-1)[0];
+		const lastCoordinate = lastPath.slice(-1)[0];
+		lon = lastCoordinate[0];
+		lat = lastCoordinate[1];
 	} else {
 		throw new TypeError("Only points and polylines are supported.");
 	}
