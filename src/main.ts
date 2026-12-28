@@ -622,4 +622,6 @@ arcgisMapElement?.addEventListener("arcgisViewReadyChange", (event) => {
 (async () => {
 	const { setupSearch } = await import("./widgets/setupSearch.ts");
 	setupSearch();
-})();
+})().catch((error) => {
+	console.error("Error setting up search", error)
+});
