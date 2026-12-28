@@ -1,6 +1,6 @@
-const [MapImageLayer, SimpleRenderer, SimpleFillSymbol, SimpleLineSymbol] =
+const [FeatureLayer, SimpleRenderer, SimpleFillSymbol, SimpleLineSymbol] =
 	await $arcgis.import([
-		"@arcgis/core/layers/MapImageLayer",
+		"@arcgis/core/layers/FeatureLayer",
 		"@arcgis/core/renderers/SimpleRenderer",
 		"@arcgis/core/symbols/SimpleFillSymbol",
 		"@arcgis/core/symbols/SimpleLineSymbol",
@@ -17,21 +17,22 @@ const renderer = new SimpleRenderer({
 	}),
 });
 
-const sublayers = (
-	[
-		{ minScale: 1500000, maxScale: 750001 },
-		{ minScale: 0, maxScale: 1500001, renderer },
-		{ minScale: 750000.0, maxScale: 0, renderer },
-	] as const
-).map((currentItem, i) => ({ id: i, popupEnabled: false, ...currentItem }));
-
 /**
  * The city limits layer.
  */
-export const cityLimitsLayer = new MapImageLayer({
+export const cityLimitsLayer = new FeatureLayer({
 	title: "City Limits",
-	url: "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CityLimits/MapServer",
+	portalItem: {
+		id: "69fcb668dc8d49ea8010b6e33e42a13a",
+	},
+
+	labelingInfo: [
+		{
+			labelExpression: "{CITY_DISSOLVE}",
+		},
+	],
+	minScale: 1500000,
+	renderer,
 	visible: false,
-	listMode: "hide-children",
-	sublayers,
+	popupEnabled: false,
 });
