@@ -41,6 +41,7 @@ export function setupSearch() {
 		const searchSources = getSearchSources();
 		search.sources.push(...searchSources);
 	});
+	searchElement.disabled = false;
 }
 
 export default setupSearch;
