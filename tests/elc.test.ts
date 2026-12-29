@@ -15,10 +15,7 @@ const [Graphic, Point] = await $arcgis.import([
 	"@arcgis/core/geometry/Point",
 ] as const);
 
-describe.concurrent("elc", {
-	timeout: 2 * 60 * 1_000,
-	retry: 3,
-}, () => {
+describe.concurrent("elc", () => {
 	test("findNearestRouteLocations", async ({ expect }) => {
 		const options: FindNearestRouteLocationParameters = {
 			coordinates: [1083893.182, 111526.885],
