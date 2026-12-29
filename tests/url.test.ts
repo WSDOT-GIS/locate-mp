@@ -96,7 +96,6 @@ describe.concurrent("RRT w/o RRQ", () => {
 				locations: [elcParams],
 				outSR: 3857,
 			});
-			console.log("result", result);
 			expect(result).toHaveLength(1);
 			const errorResults = result.filter((r) => r instanceof Error);
 			expect(errorResults).toHaveLength(1);
