@@ -10,11 +10,10 @@
 			content="Locates mileposts along Washington State Routes, as defined by the Washington State Department of Transportation's Linear Referencing System."
 		>
 		<meta name="theme-color" content="#007b5f">
-
 		<script
 			type="module"
-			src="https://js.arcgis.com/5.1.27/index.js"
-			integrity="sha512-cv9brVi45T4lA8EDI/xqpYg+40ubgWSwEroseij6XJ4Ndm5B61WZgEr1FeMDxXpzm5LGlY1KSDCoKgPUZEXsFw=="
+			src="https://js.arcgis.com/5.2.13/index.js"
+			integrity="sha512-wBXPLNvNRvJuFhfyDipuvfwoDoPAslRxNKybEImtAvNZ9w+zmnaGyOhGYwDFvAKwpca26QpMUetzPLLWdDoVWw=="
 			crossorigin="anonymous"
 		></script>
 		<link rel="stylesheet" href="/src/index.css">
@@ -68,9 +67,7 @@
 					</calcite-action-group>
 				</calcite-action-bar>
 				<calcite-panel id="route-input-form-panel">
-					<arcgis-search
-						reference-element="the-map"
-					></arcgis-search>
+					<arcgis-search reference-element="the-map"></arcgis-search>
 					<calcite-block
 						loading
 						id="route-input-form-block"
@@ -164,11 +161,7 @@
 							controls.</calcite-tooltip
 						>
 					</calcite-block>
-					<calcite-block
-						heading="Layer List"
-						expandable=""
-						icon-start="layers"
-					>
+					<calcite-block heading="Layer List" expandable="" icon-start="layers">
 						<arcgis-layer-list
 							id="layer-list"
 							show-errors

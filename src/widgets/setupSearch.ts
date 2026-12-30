@@ -43,7 +43,6 @@ export function setupSearch() {
 	}
 	// Override the default sources with one restricted to WA
 	searchElement.includeDefaultSourcesDisabled = getSearchSources;
-	searchElement.disabled = false;
 }
 
 export default setupSearch;
