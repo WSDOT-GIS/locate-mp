@@ -2,10 +2,14 @@ import type {
 	CIMLineSymbol,
 	CIMSolidStroke,
 } from "@arcgis/core/symbols/cim/types";
-import { highwaySignBackgroundColor } from "../../../colors";
-import { isCimVectorMarker } from "../create-cim";
-import { cimVectorMarker } from "../symbol";
-import { milepostLabelPrimitiveOverride } from "../symbol/primitiveOverrides";
+
+
+const { highwaySignBackgroundColor } = await import("../../../colors");
+const { isCimVectorMarker } = await import("../create-cim");
+const { cimVectorMarker } = await import("../symbol");
+const { milepostLabelPrimitiveOverride } = await import(
+	"../symbol/primitiveOverrides"
+);
 
 const [
 	UniqueValueRenderer,
