@@ -10,7 +10,7 @@ const Collection = await $arcgis.import("@arcgis/core/core/Collection.js")
  * Retrieves the search sources for the application.
  * @returns An array containing the {@link LocatorSearchSource} for WA location search.
  */
-const getSearchSources: SourcesHandler = (options) => {
+const getSearchSources: SourcesHandler = () => {
 	const waLocationSearchSource = new LocatorSearchSource({
 		// Use the WSDOT Customized view of the Geocoder
 		url: "https://utility.arcgis.com/usrsvcs/servers/a86fa8aeabdd470792022a8ef959afb6/rest/services/World/GeocodeServer",
