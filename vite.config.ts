@@ -11,7 +11,7 @@ export default defineConfig((_env) => ({
 		extensions: [".ts", ".js", ".css", ".json"],
 	},
 	build: {
-		rollupOptions: {
+		rolldownOptions: {
 			input: {
 				main: "./index.html",
 				"route-list": "./route-list.html",

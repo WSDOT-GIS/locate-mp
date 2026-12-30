@@ -75,9 +75,9 @@
 					<calcite-block
 						loading
 						id="route-input-form-block"
-						heading="Enter State Route & Milepost"
-						collapsible
-						expanded
+						heading="Enter State Route &amp; Milepost"
+						expandable=""
+						expanded=""
 						icon-start="pin"
 					>
 						<form id="route-input-form" class="route-input-form">
@@ -165,7 +165,11 @@
 							controls.</calcite-tooltip
 						>
 					</calcite-block>
-					<calcite-block heading="Layer List" collapsible icon-start="layers">
+					<calcite-block
+						heading="Layer List"
+						expandable=""
+						icon-start="layers"
+					>
 						<arcgis-layer-list
 							id="layer-list"
 							show-errors
@@ -173,10 +177,12 @@
 							reference-element="the-map"
 						></arcgis-layer-list>
 					</calcite-block>
-					<calcite-block heading="Legend" collapsible icon-start="legend">
-						<arcgis-legend reference-element="the-map" />
-					</calcite-block>
-					<calcite-block heading="Basemaps" collapsible icon-start="basemap">
+					<calcite-block heading="Legend" expandable="" icon-start="legend">
+						<arcgis-legend
+							reference-element="the-map"
+						> </arcgis-legend></calcite-block
+					>
+					<calcite-block heading="Basemaps" expandable="" icon-start="basemap">
 						<arcgis-basemap-gallery
 							reference-element="the-map"
 						></arcgis-basemap-gallery>

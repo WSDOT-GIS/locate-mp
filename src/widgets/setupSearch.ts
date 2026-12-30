@@ -1,12 +1,16 @@
+import type { SourcesHandler } from "@arcgis/core/widgets/Search/types";
+
 const LocatorSearchSource = await $arcgis.import(
 	"@arcgis/core/widgets/Search/LocatorSearchSource",
 );
+
+const Collection = await $arcgis.import("@arcgis/core/core/Collection.js")
 
 /**
  * Retrieves the search sources for the application.
  * @returns An array containing the {@link LocatorSearchSource} for WA location search.
  */
-function getSearchSources() {
+const getSearchSources: SourcesHandler = (options) => {
 	const waLocationSearchSource = new LocatorSearchSource({
 		// Use the WSDOT Customized view of the Geocoder
 		url: "https://utility.arcgis.com/usrsvcs/servers/a86fa8aeabdd470792022a8ef959afb6/rest/services/World/GeocodeServer",
@@ -24,7 +28,7 @@ function getSearchSources() {
 		singleLineFieldName: "SingleLine",
 	});
 
-	return [waLocationSearchSource];
+	return new Collection([waLocationSearchSource]);
 }
 
 /**
@@ -37,10 +41,8 @@ export function setupSearch() {
 	if (!searchElement) {
 		throw TypeError("Could not find arcgis-search element");
 	}
-	searchElement.addEventListener("arcgisReady", ({ target: search }) => {
-		const searchSources = getSearchSources();
-		search.sources.push(...searchSources);
-	});
+	// Override the default sources with one restricted to WA
+	searchElement.includeDefaultSourcesDisabled = getSearchSources;
 	searchElement.disabled = false;
 }
 
