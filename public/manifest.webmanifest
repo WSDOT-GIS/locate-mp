@@ -1,0 +1,23 @@
+{
+	"name": "WSDOT Milepost Map",
+	"short_name": "Locate MP",
+	"description": "Locate mileposts along Washington State Routes.",
+	"lang": "en",
+	"start_url": "./",
+	"scope": "./",
+	"display": "standalone",
+	"theme_color": "#007b5f",
+	"background_color": "#ffffff",
+	"icons": [
+		{
+			"src": "flying-t-192.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "flying-t-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		}
+	]
+}
